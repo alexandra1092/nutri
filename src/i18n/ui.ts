@@ -42,7 +42,7 @@ export const ui = {
     'services.methodology': 'THE METHODOLOGY',
     'services.step1.name': 'Initial assessment',
     'services.step1.description':
-      'In a 75-minute video call, we look at your health as a whole, including physical symptoms, emotional factors and lifestyle, to understand your situation and define your goals.',
+      'In a 90-minute video call, we look at your health as a whole, including physical symptoms, emotional factors and lifestyle, to understand your situation and define your goals.',
     'services.step2.name': 'Your personalised plan',
     'services.step2.description':
       'I design a plan around you and your goals. We go through it together, so you understand it fully and feel confident following it.',
@@ -200,7 +200,7 @@ export const ui = {
     'pricing.sections.initial': 'Initial process',
     'pricing.sections.continuity': 'Continuity',
     'pricing.assessment.title': 'Initial assessment',
-    'pricing.assessment.duration': '75 min',
+    'pricing.assessment.duration': '90 min',
     'pricing.assessment.description': 'We review your history, symptoms, habits, sleep, digestion, energy, lab results and medication to understand your case in depth.',
     'pricing.plan.title': 'Your personalised plan session',
     'pricing.plan.duration': '60 min',
@@ -218,10 +218,10 @@ export const ui = {
     'faq.title': 'Frequently Asked Questions',
     'faq.q1.title': 'What is included in the first visit?',
     'faq.q1.answer':
-      'A 75-minute clinical and nutritional assessment: we review your symptoms, sleep, digestion, energy, physical activity, medical history, medication and lab tests, and agree on short- and long-term goals. Your personalized plan is delivered and explained in the second visit.',
+      'A 90-minute clinical and nutritional assessment: we review your symptoms, sleep, digestion, energy, physical activity, medical history, medication and lab tests, and agree on short- and long-term goals. Your personalized plan is delivered and explained in the second visit.',
     'faq.q2.title': 'How long are the consultation sessions?',
     'faq.q2.answer':
-      'The initial assessment lasts 75 minutes, the personalized plan session 60 minutes and follow-ups 45 minutes.',
+      'The initial assessment lasts 90 minutes, the personalized plan session 60 minutes and follow-ups 45 minutes.',
     'faq.q3.title': 'How does the online consultation work?',
     'faq.q3.answer':
       'All my consultations are online, by video call, from wherever you are. When you book you receive an email with the video call link. All you need is a stable connection and, if you have them, your latest blood tests.',
@@ -319,7 +319,7 @@ export const ui = {
     'services.methodology': 'METODOLOGÍA',
     'services.step1.name': 'Valoración inicial',
     'services.step1.description':
-      'En una videollamada de 75 minutos, profundizaremos en tu salud de forma integral, considerando síntomas físicos, factores emocionales y estilo de vida, para comprender tu situación y definir tus objetivos.',
+      'En una videollamada de 90 minutos, profundizaremos en tu salud de forma integral, considerando síntomas físicos, factores emocionales y estilo de vida, para comprender tu situación y definir tus objetivos.',
     'services.step2.name': 'Diseño y entrega del plan personalizado',
     'services.step2.description':
       'Desarrollaré un plan hecho a medida para ti y tus objetivos. Lo repasaremos juntos para asegurarnos de que lo entiendes y te sientes a gusto con él.',
@@ -471,7 +471,7 @@ export const ui = {
     'pricing.sections.initial': 'Proceso inicial',
     'pricing.sections.continuity': 'Continuidad',
     'pricing.assessment.title': 'Valoración inicial',
-    'pricing.assessment.duration': '75 min',
+    'pricing.assessment.duration': '90 min',
     'pricing.assessment.description': 'Revisamos tu historia, síntomas, hábitos, descanso, digestión, energía, analíticas y medicación para entender tu caso en profundidad.',
     'pricing.plan.title': 'Diseño + entrega del plan personalizado',
     'pricing.plan.duration': '60 min',
@@ -489,10 +489,10 @@ export const ui = {
     'faq.title': 'Preguntas Frecuentes',
     'faq.q1.title': '¿Qué incluye la primera visita?',
     'faq.q1.answer':
-      'Una anamnesis clínico-nutricional de 75 minutos: exploramos tus síntomas, descanso, digestión, energía y actividad física, revisamos tu historia clínica, medicación y analíticas, y acordamos objetivos a corto y largo plazo. Tu plan personalizado se entrega y se explica en la segunda visita.',
+      'Una anamnesis clínico-nutricional de 90 minutos: exploramos tus síntomas, descanso, digestión, energía y actividad física, revisamos tu historia clínica, medicación y analíticas, y acordamos objetivos a corto y largo plazo. Tu plan personalizado se entrega y se explica en la segunda visita.',
     'faq.q2.title': '¿Cuánto duran las sesiones de consulta?',
     'faq.q2.answer':
-      'La valoración inicial dura 75 minutos, la entrega del plan personalizado 60 minutos y los seguimientos 45 minutos.',
+      'La valoración inicial dura 90 minutos, la entrega del plan personalizado 60 minutos y los seguimientos 45 minutos.',
     'faq.q3.title': '¿Cómo es la consulta online?',
     'faq.q3.answer':
       'Todas mis consultas son online, por videollamada, desde donde estés. Al reservar recibes un correo con el enlace de la videollamada. Solo necesitas una conexión estable y, si los tienes, tus últimos análisis.',

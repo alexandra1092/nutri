@@ -15,7 +15,7 @@
 export const INITIAL_ASSESSMENT_SCHEDULE_URL =
   'https://calendar.google.com/calendar/appointments/schedules/AcZssZ1zvyrpZg8K4-kY_FTPN3Qr6O3LYyAUu5-GR16VDq3J8KqjWjsotQ007jVOWfjd3tBygM0Iy3tC?gv=true';
 
-export const INITIAL_ASSESSMENT_PRICE = '75 €';
+export const INITIAL_ASSESSMENT_PRICE = '80 €';
 
 /**
  * Follow-up schedule (45 min, paid at booking). Same steps as above: create a second appointment
