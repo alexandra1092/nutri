@@ -16,16 +16,30 @@ const groups = [
       {
         title: en ? 'Initial assessment' : 'Valoración inicial',
         price: INITIAL_ASSESSMENT_PRICE,
-        lines: [en ? 'Review of your case + 80-min video consultation' : 'Revisión de tu caso + videollamada de 80 min'],
+        summary: en ? 'Study of your case and first consultation' : 'Estudio de tu caso y primera consulta',
+        bullets: en
+          ? ['Prior review of your medical history and lab results', '80-min video call to understand what is happening to you and how I can help']
+          : ['Revisión previa de tu historia clínica y tus analíticas', 'Videollamada de 80 min para entender qué te pasa y cómo puedo ayudarte'],
         bookable: true,
       },
       {
-        title: en ? 'Your personalised plan session' : 'Sesión de entrega del plan personalizado',
+        title: en ? 'Your personalised plan session' : 'Entrega de tu plan personalizado',
         price: '75 €',
-        lines: [
-          en ? 'Design of your support plan + 60-min video call to walk you through it' : 'Diseño de tu plan de acompañamiento + 60 min de videollamada para explicártelo',
-          en ? 'Booked during your consultation, after your initial assessment' : 'Se agenda en consulta, después de tu valoración inicial',
-        ],
+        summary: en ? 'Your strategy, designed for you and explained step by step' : 'Tu estrategia, diseñada para ti y explicada paso a paso',
+        bullets: en
+          ? [
+              'Analysis of your case and design of your nutritional support plan',
+              'A support plan report written specifically for you',
+              'Nutrition education material prepared for your case',
+              '60-min video call to go through it together and answer your questions',
+            ]
+          : [
+              'Análisis de tu caso y diseño de tu plan de acompañamiento nutricional',
+              'Informe del plan de acompañamiento hecho específicamente para ti',
+              'Material de educación nutricional preparado para tu caso',
+              'Videollamada de 60 min para repasarlo juntas y resolver dudas',
+            ],
+        footnote: en ? 'Booked during your consultation, after your initial assessment.' : 'Se agenda en consulta, después de tu valoración inicial.',
       },
     ],
   },
@@ -37,13 +51,27 @@ const groups = [
       {
         title: en ? 'Follow-up session' : 'Sesión de seguimiento',
         price: '65 €',
-        lines: [en ? 'Session preparation + 45-min video consultation' : 'Preparación de tu sesión + videollamada de 45 min'],
+        summary: en ? 'We check how you are doing and adjust the plan' : 'Revisamos cómo vas y ajustamos el plan',
+        bullets: en
+          ? [
+              'Prior review of your progress and your records',
+              '45-min video call',
+              'Preparation and delivery of any extra material your case needs: nutrition guidelines, food supplement protocol, menus…',
+            ]
+          : [
+              'Repaso previo de tu evolución y de tus registros',
+              'Videollamada de 45 min',
+              'Preparación y envío del material complementario requerido según el caso: pautas nutricionales, tratamiento con complementos alimenticios, menús…',
+            ],
         followup: true,
       },
       {
         title: en ? 'Bundle of 4 follow-ups' : 'Bono de 4 seguimientos',
         price: '240 €',
-        lines: en ? ['4 sessions of 45 minutes', '€60 per session'] : ['4 consultas de 45 minutos', '60 € por consulta'],
+        summary: en ? '€60 per session' : '60 € por sesión',
+        text: en
+          ? 'Four follow-ups with everything above, to support you with continuity.'
+          : 'Cuatro seguimientos con todo lo anterior, para acompañarte con continuidad.',
         bono: true,
       },
     ],
@@ -64,24 +92,28 @@ const groups = [
         {gi === 0 && (
           <p class="value">
             {en
-              ? 'Every session includes a prior analysis of your case and the preparation of your personalised plan and materials, as well as the time we spend together in consultation.'
-              : 'Cada sesión incluye el análisis previo de tu caso y la preparación de tu plan y materiales personalizados, además del tiempo que pasamos juntos en consulta.'}
+              ? 'Every session includes the work done before and after the consultation: I analyse your case, review your lab results and prepare your plan and the materials you need. On top of that comes the time we spend together on a video call.'
+              : 'Cada sesión incluye el trabajo previo y posterior a la consulta: analizo tu caso, reviso tus analíticas y preparo tu plan y los materiales que necesitas. A eso se suma el tiempo que pasamos juntas por videollamada.'}
           </p>
         )}
         <p class="kick">{group.kicker}</p>
         <h2 class="big">{group.heading}</h2>
 
-        <!-- Both cards have exactly the same size -->
         <ul role="list" class="card">
           {group.items.map((item) => (
             <li class="item">
               <div>
                 <h3 class="item-title">{item.title}</h3>
-                <div class="item-lines">
-                  {item.lines.map((line) => (<p>{line}</p>))}
-                </div>
+                <p class="item-summary">{item.summary}</p>
               </div>
               <span class="price">{en ? item.price.replace(/^(\d+) €$/, '€$1') : item.price}</span>
+              {item.bullets && (
+                <ul class="item-list">
+                  {item.bullets.map((bullet) => (<li>{bullet}</li>))}
+                </ul>
+              )}
+              {item.text && <p class="item-text">{item.text}</p>}
+              {item.footnote && <p class="item-foot">{item.footnote}</p>}
               {item.bookable && (
                 <a href="#reserva" class="pill">{t('pricing.action.book')}</a>
               )}
@@ -114,7 +146,7 @@ const groups = [
   .band-a { background: #FAF8F4; padding-top: 3rem; }
   .band-b { background: #F3EBE3; }
   .band-a .sec-top { margin-bottom: 2.4rem; }
-  .value { max-width: 40rem; margin: 0 auto 2.8rem; font-family: 'Cormorant', serif; font-size: clamp(1.3rem, 2.6vw, 1.6rem); line-height: 1.45; color: #4a3a40; text-wrap: balance; }
+  .value { max-width: 40rem; margin: -0.8rem auto 2.8rem; font-family: 'Montserrat', sans-serif; font-size: 1rem; line-height: 1.75; color: #4a3a40; text-wrap: balance; }
   .kick { font-family: 'Montserrat', sans-serif; font-size: 0.8rem; font-weight: 400; letter-spacing: 0.22em; text-transform: uppercase; color: #6b5f63; }
   .big { font-family: 'Cormorant', serif; font-weight: 300; font-size: clamp(2.2rem, 5vw, 3rem); line-height: 1.1; color: #2b2326; margin: 0.2rem 0 1.8rem; }
   .card {
@@ -122,12 +154,17 @@ const groups = [
     background: #fff; border: 1px solid rgba(43, 35, 38, 0.13); border-radius: 1.4rem;
     box-shadow: 0 26px 50px -40px rgba(74, 29, 51, 0.4);
   }
-  /* Every row is as tall as the one with the button, so both cards come out identical */
-  .item { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0.5rem 1.2rem; padding: 1.6rem 1.8rem; min-height: 11.5rem; }
+  .item { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 0.5rem 1.2rem; padding: 1.6rem 1.8rem; }
   .item + .item { border-top: 1px solid rgba(43, 35, 38, 0.13); }
   .item-title { font-family: 'Montserrat', sans-serif !important; font-size: 1.05rem; font-weight: 600 !important; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.45; color: #2b2326; }
-  .item-lines { margin-top: 0.3rem; }
-  .item-lines p { font-size: 0.9rem; font-style: italic; color: #6b5f63; line-height: 1.5; }
+  .item-summary { margin-top: 0.3rem; font-size: 0.95rem; font-style: italic; color: #6b5f63; line-height: 1.5; }
+  .item-list, .item-text, .item-foot { grid-column: 1 / -1; }
+  .item-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+  .item-list li { position: relative; padding-left: 1rem; font-size: 0.92rem; line-height: 1.6; color: #3f3f3f; }
+  .item-list li + li { margin-top: 0.35rem; }
+  .item-list li::before { content: ''; position: absolute; left: 0; top: 0.65em; width: 0.3rem; height: 0.3rem; border-radius: 9999px; background: #79264D; }
+  .item-text { margin-top: 0.3rem; font-size: 0.92rem; line-height: 1.6; color: #3f3f3f; }
+  .item-foot { margin-top: 0.5rem; font-size: 0.85rem; font-style: italic; color: #6b5f63; }
   .price { font-family: 'Montserrat', sans-serif; font-weight: 500; font-size: 1.55rem; letter-spacing: 0.02em; color: #2b2326; white-space: nowrap; }
   .pill {
     grid-column: 1 / -1; justify-self: start; margin-top: 0.7rem; display: inline-flex; align-items: center; border-radius: 9999px; background: #79264D; color: #fff;
