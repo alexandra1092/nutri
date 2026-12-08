@@ -16,14 +16,14 @@ const groups = [
       {
         title: en ? 'Initial assessment' : 'Valoración inicial',
         price: INITIAL_ASSESSMENT_PRICE,
-        lines: [en ? '90-minute consultation' : 'Consulta de 90 minutos'],
+        lines: [en ? 'Review of your case + 80-min video consultation' : 'Revisión de tu caso + videollamada de 80 min'],
         bookable: true,
       },
       {
         title: en ? 'Your personalised plan session' : 'Sesión de entrega del plan personalizado',
-        price: '70 €',
+        price: '75 €',
         lines: [
-          en ? '60-minute consultation' : 'Consulta de 60 minutos',
+          en ? 'Design of your support plan + 60-min video call to walk you through it' : 'Diseño de tu plan de acompañamiento + 60 min de videollamada para explicártelo',
           en ? 'Booked during your consultation, after your initial assessment' : 'Se agenda en consulta, después de tu valoración inicial',
         ],
       },
@@ -37,7 +37,7 @@ const groups = [
       {
         title: en ? 'Follow-up session' : 'Sesión de seguimiento',
         price: '65 €',
-        lines: [en ? '45-minute consultation' : 'Consulta de 45 minutos'],
+        lines: [en ? 'Session preparation + 45-min video consultation' : 'Preparación de tu sesión + videollamada de 45 min'],
         followup: true,
       },
       {
@@ -60,6 +60,13 @@ const groups = [
             <span class="eyebrow">{en ? 'Book an appointment' : 'Pide cita'}</span>
             <span class="sec-rule" aria-hidden="true"></span>
           </div>
+        )}
+        {gi === 0 && (
+          <p class="value">
+            {en
+              ? 'Every session includes a prior analysis of your case and the preparation of your personalised plan and materials, as well as the time we spend together in consultation.'
+              : 'Cada sesión incluye el análisis previo de tu caso y la preparación de tu plan y materiales personalizados, además del tiempo que pasamos juntos en consulta.'}
+          </p>
         )}
         <p class="kick">{group.kicker}</p>
         <h2 class="big">{group.heading}</h2>
@@ -107,6 +114,7 @@ const groups = [
   .band-a { background: #FAF8F4; padding-top: 3rem; }
   .band-b { background: #F3EBE3; }
   .band-a .sec-top { margin-bottom: 2.4rem; }
+  .value { max-width: 40rem; margin: 0 auto 2.8rem; font-family: 'Cormorant', serif; font-size: clamp(1.3rem, 2.6vw, 1.6rem); line-height: 1.45; color: #4a3a40; text-wrap: balance; }
   .kick { font-family: 'Montserrat', sans-serif; font-size: 0.8rem; font-weight: 400; letter-spacing: 0.22em; text-transform: uppercase; color: #6b5f63; }
   .big { font-family: 'Cormorant', serif; font-weight: 300; font-size: clamp(2.2rem, 5vw, 3rem); line-height: 1.1; color: #2b2326; margin: 0.2rem 0 1.8rem; }
   .card {
