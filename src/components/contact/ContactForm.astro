@@ -1,5 +1,5 @@
 ---
-import { getLangFromUrl, useTranslations } from '../../i18n/ui';
+import { getLangFromUrl, useTranslations, getLocalizedPath } from '../../i18n/ui';
 import { WHATSAPP_DISPLAY, WHATSAPP_ICON_PATH, whatsappUrl } from '../../config/contact';
 
 const lang = getLangFromUrl(Astro.url);
@@ -132,6 +132,13 @@ const msgs = {
               required
             ></textarea>
           </div>
+
+          <label class="flex items-start gap-3 text-sm leading-snug text-[#4a3a40]">
+            <input type="checkbox" name="privacy" required class="mt-0.5 h-4 w-4 flex-none accent-[#79264D]" />
+            <span>
+              {en ? 'I accept the ' : 'Acepto la '}<a href={getLocalizedPath('/privacy', lang)} target="_blank" rel="noopener noreferrer" class="font-medium text-[#79264D] underline underline-offset-4">{en ? 'Privacy Policy' : 'Política de Privacidad'}</a> <span class="text-brand-rose">*</span>
+            </span>
+          </label>
 
           <button
             class="cta-gradient-btn relative mt-2 inline-flex w-full items-center justify-center overflow-hidden rounded-full bg-brand-accent px-6 py-4 text-base font-medium text-white transition-all duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent"

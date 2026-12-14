@@ -55,7 +55,9 @@ const headingClass = 'mb-5 text-xs font-medium uppercase tracking-[0.2em] text-b
       <div>
         <h3 class={headingClass}>{t('footer.legal')}</h3>
         <ul class="space-y-3">
+          <li><a href={getLocalizedPath('/legal-notice', lang)} class={linkClass}>{es ? 'Aviso Legal' : 'Legal Notice'}</a></li>
           <li><a href={getLocalizedPath('/privacy', lang)} class={linkClass}>{t('footer.privacy')}</a></li>
+          <li><a href={getLocalizedPath('/cookies', lang)} class={linkClass}>{es ? 'Política de Cookies' : 'Cookie Policy'}</a></li>
         </ul>
       </div>
     </div>
