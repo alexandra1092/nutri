@@ -185,3 +185,13 @@ const steps = [
     .dot { display: block; position: absolute; top: 3px; left: 0; height: 13px; width: 13px; border-radius: 9999px; background: #FAF8F4; border: 1.5px solid #79264D; }
   }
 </style>
+
+<script>
+  // Al llegar desde «Sobre mí», asegurar que la página baja hasta las sesiones cuando ya está montada
+  if (location.hash === '#en-que-consisten-las-sesiones') {
+    const el = document.getElementById('en-que-consisten-las-sesiones');
+    [120, 500, 1100].forEach((ms) => window.setTimeout(() => {
+      if (el && Math.abs(el.getBoundingClientRect().top - 88) > 30) el.scrollIntoView({ block: 'start', behavior: 'instant' });
+    }, ms));
+  }
+</script>

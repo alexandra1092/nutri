@@ -52,13 +52,13 @@ let filteredPosts = allPosts.filter((post) => {
                 <span>•</span>
                 <span>{post.frontmatter.tags[0]}</span>
               </div>
-              <h3 class="mt-3 text-2xl sm:text-3xl font-serif text-brand-black leading-tight group-hover:text-brand-accent transition-colors">
-                <a href={post.url}>{post.frontmatter.title}</a>
+              <h3 class="mt-3 text-2xl sm:text-3xl font-serif text-brand-black leading-tight">
+                {post.frontmatter.title}
               </h3>
               <p class="mt-3 text-brand-muted text-base leading-relaxed">{post.frontmatter.description}</p>
-              <a href={post.url} class="mt-5 inline-block text-sm font-bold tracking-widest uppercase text-brand-accent border-b border-brand-accent/30 pb-1 hover:border-brand-accent transition-colors">
+              <span class="mt-5 inline-block text-sm font-bold tracking-widest uppercase text-brand-accent border-b border-brand-accent/30 pb-1">
                 Read article
-              </a>
+              </span>
             </article>
           ))
         }
