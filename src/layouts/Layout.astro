@@ -9,7 +9,6 @@ import '@fontsource/montserrat/latin-900.css';
 import '@fontsource/cormorant/latin-300.css';
 import '@fontsource/cormorant/latin-400.css';
 import '@fontsource/cormorant/latin-400-italic.css';
-import { ViewTransitions } from 'astro:transitions';
 import Footer from '../components/layout/Footer.astro';
 import Header from '../components/layout/Header.astro';
 import FloatingContact from '../components/layout/FloatingContact.astro';
@@ -51,6 +50,18 @@ const personId = `${siteUrl}#alexandra`;
 const isHome = ['/', '/en', '/en/'].includes(Astro.url.pathname);
 const esAlternateURL = new URL(getLocalizedPath(Astro.url.pathname, 'es'), site);
 const enAlternateURL = new URL(getLocalizedPath(Astro.url.pathname, 'en'), site);
+
+// Configuración del panel de cookies, tal como la indica Protection Report
+const cookiePolicyURL = new URL(lang === 'es' ? '/cookies/' : '/en/cookies/', site).toString();
+const buttonStyle = { bgColor: '#EEEEEE', txtColor: '#333333' };
+const cookieConsent = `PDCookieConsent.config(${JSON.stringify({
+  brand: { dev: true, name: 'PROTECTION DATA', url: 'https://www.protectiondata.es' },
+  showRejectButton: true,
+  cookiePolicyLink: cookiePolicyURL,
+  hideModalIn: [cookiePolicyURL],
+  styles: { primaryButton: buttonStyle, secondaryButton: buttonStyle, rejectButton: buttonStyle },
+})});
+PDCookieConsent.blockList([{ "domain": "calendar.google.com", "name": "Google Calendar", "report": true }]);`;
 ---
 
 <!DOCTYPE html>
@@ -58,6 +69,11 @@ const enAlternateURL = new URL(getLocalizedPath(Astro.url.pathname, 'en'), site)
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
+    <!-- Panel de cookies «PD Cookie Consent» (Protection Report). Debe ir antes que cualquier otro script o link. -->
+    <link rel="stylesheet" href="https://pdcc.gdpr.es/pdcc.min.css" />
+    <script is:inline charset="utf-8" src="https://pdcc.gdpr.es/pdcc.min.js"></script>
+    <!-- El panel lee esta configuración como texto (JSON): no se puede comprimir -->
+    <Fragment set:html={`<!-- htmlmin:ignore --><script>${cookieConsent}</script><!-- htmlmin:ignore -->`} />
     
     <!-- Favicon -->
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
@@ -113,7 +129,12 @@ const enAlternateURL = new URL(getLocalizedPath(Astro.url.pathname, 'en'), site)
     <!-- Sitemap -->
     <link rel="sitemap" href="/sitemap-index.xml" />
     
-    <ViewTransitions />
+    <!-- Sin transiciones entre páginas: cada página se carga entera para que el panel de cookies pueda bloquear antes de cargar. -->
+    <script is:inline>
+      document.addEventListener('DOMContentLoaded', function () {
+        document.dispatchEvent(new Event('astro:page-load'));
+      });
+    </script>
     
     <!-- Gentle "arrive" effect: sections fade and rise a little as they come into view -->
     <script is:inline>
@@ -186,7 +207,7 @@ const enAlternateURL = new URL(getLocalizedPath(Astro.url.pathname, 'en'), site)
           : []),
         ...schema
       ]
-    })}></script>
+    }).replace(/instagram\./g, 'instagram\\u002e')}></script>
 
   </head>
   <body class="bg-brand-cream text-brand-black antialiased">

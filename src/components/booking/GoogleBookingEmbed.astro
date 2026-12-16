@@ -22,7 +22,7 @@ if (scheduleUrl) {
 {
   src ? (
     <div class="flex flex-col gap-3">
-      <div class="relative overflow-hidden rounded-[1.6rem] border border-white/80 bg-white shadow-[0_30px_60px_-36px_rgba(74,29,51,0.55)]">
+      <div class="booking-frame relative overflow-hidden rounded-[1.6rem] border border-white/80 bg-white shadow-[0_30px_60px_-36px_rgba(74,29,51,0.55)]">
         <!-- Google's page is transparent, so the placeholder is hidden once it loads -->
         <p class="absolute inset-0 grid place-items-center text-sm text-brand-muted" aria-hidden="true">
           {t('booking.loading')}
@@ -58,3 +58,8 @@ if (scheduleUrl) {
     </div>
   )
 }
+
+<style is:global>
+  /* Cuando el panel de cookies bloquea el calendario, sobra el «Cargando…» */
+  .booking-frame:has(.pdcc-placeholder) > p { display: none; }
+</style>
