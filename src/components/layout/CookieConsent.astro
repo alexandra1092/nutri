@@ -29,23 +29,49 @@ const button = 'rounded-full border border-[#79264D]/30 bg-white px-6 py-2.5 fon
   </form>
 </dialog>
 
-<!-- Ventana que sale al llegar al apartado de reserva online, si todavía no se ha elegido -->
-<dialog id="cookie-popup" aria-labelledby="cookie-popup-title" class="m-auto w-[min(32rem,calc(100%-2rem))] rounded-[1.4rem] bg-white p-7 text-[#2b2326] shadow-xl backdrop:bg-black/60">
-  <form method="dialog" class="absolute right-4 top-3">
-    <button class="px-2 text-2xl leading-none text-[#6b5f63]" aria-label={en ? 'Close' : 'Cerrar'}>×</button>
+<!-- Ventana que sale al llegar al apartado de reserva online, si todavía no se ha elegido.
+     Texto y aspecto copiados del panel de Protection Report, sin la mención «Impulsado por». -->
+<dialog id="cookie-popup" aria-labelledby="cookie-popup-title">
+  <form method="dialog">
+    <button class="pop-close" aria-label={en ? 'Close' : 'Cerrar'}>
+      <svg width="14" height="14" viewBox="0 0 14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13" /></svg>
+    </button>
   </form>
-  <h2 id="cookie-popup-title" class="pr-8 font-serif text-3xl font-light">{en ? 'Cookie consent' : 'Consentimiento de cookies'}</h2>
-  <p class="mt-4 font-sans text-sm leading-relaxed text-[#4a3a40]">
+  <p id="cookie-popup-title" class="pop-title">{en ? 'Cookie Consent' : 'Consentimiento de Cookies'}</p>
+  <p>
     {en
-      ? 'To see availability and book, this Google calendar uses cookies.'
-      : 'Para ver la disponibilidad y reservar, este calendario de Google usa cookies.'}
-    <a href={getLocalizedPath('/cookies', lang)} class="text-[#79264D] underline underline-offset-4">{en ? 'Cookie Policy' : 'Política de Cookies'}</a>
+      ? 'We use our own and third-party cookies to analyze the use of the website and/or show you advertising related to your preferences based on a profile created from your browsing habits (for example, pages visited).'
+      : 'Utilizamos cookies propias y de terceros para analizar el uso del sitio web y/o mostrar publicidad relacionada con tu preferencia sobre la base de un perfil elaborado a partir de tu hábito de navegación (por ejemplo, páginas visitadas).'}
   </p>
-  <div class="mt-6 flex justify-center gap-3">
-    <button type="button" class={button} data-cookie-choice="yes">{en ? 'Accept' : 'Aceptar'}</button>
-    <button type="button" class={button} data-cookie-choice="no">{en ? 'Reject' : 'Rechazar'}</button>
+  <p>
+    {en ? 'For more information, consult the ' : 'Para más información consulta la '}<a href={getLocalizedPath('/cookies', lang)}>{en ? 'cookie policy' : 'política de cookies'}</a>.
+  </p>
+  <p>
+    {en
+      ? 'You can accept all cookies by pressing the "Accept" button, refuse their use by pressing the "Reject" button and configure them by pressing the "Configure" button.'
+      : 'Puedes aceptar todas las cookies pulsando el botón "Aceptar", rechazar su uso pulsando el botón "Rechazar" y configurarlas pulsando el botón "Configurar".'}
+  </p>
+  <div class="pop-actions">
+    <button type="button" data-cookie-choice="yes">{en ? 'Accept' : 'Aceptar'}</button>
+    <button type="button" data-cookie-choice="no">{en ? 'Reject' : 'Rechazar'}</button>
+    <button type="button" class="cookie-settings">{en ? 'Configure' : 'Configurar'}</button>
   </div>
 </dialog>
+
+<style is:global>
+  #cookie-popup { box-sizing: border-box; width: min(420px, calc(100% - 44px)); margin: auto; padding: 24px; border: 0; border-radius: 16px; background: #fff; color: #3d1c2c; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-size: 14px; line-height: 1.5; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28); }
+  #cookie-popup::backdrop { background: rgba(0, 0, 0, 0.6); }
+  #cookie-popup p { margin: 0 0 12px; text-align: start; }
+  #cookie-popup .pop-title { padding-inline-end: 40px; font-size: 19px; font-weight: 650; line-height: 1.3; }
+  #cookie-popup a { text-decoration: underline; }
+  #cookie-popup .pop-close { position: absolute; top: 14px; right: 14px; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 999px; }
+  #cookie-popup .pop-actions { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 10px; width: max-content; max-width: 100%; margin: 20px 0 0 auto; }
+  #cookie-popup .pop-actions button { min-height: 36px; padding: 7px 14px; border: 1px solid #ccc; border-radius: 10px; background: #eee; color: #333; font-size: 14px; font-weight: 600; }
+  @media (max-width: 480px) {
+    #cookie-popup { width: calc(100% - 16px); max-width: none; max-height: 90%; margin: auto auto 0; border-radius: 16px 16px 0 0; }
+    #cookie-popup .pop-actions { grid-auto-flow: row; width: 100%; }
+  }
+</style>
 
 <script>
   const KEY = 'cookie-calendar';
@@ -103,6 +129,7 @@ const button = 'rounded-full border border-[#79264D]/30 bg-white px-6 py-2.5 fon
       show();
     } else if (target.closest('.cookie-settings')) {
       e.preventDefault();
+      if (popup.open) popup.close();
       document.querySelector<HTMLDialogElement>('#cookie-dialog')?.showModal();
     }
   });
