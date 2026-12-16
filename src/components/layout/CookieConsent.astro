@@ -1,0 +1,123 @@
+---
+// Consentimiento de cookies. No hay ventana al entrar: solo se pregunta donde está el calendario de Google
+// (GoogleBookingEmbed) y aquí se puede cambiar de opinión («Configurar cookies» del pie).
+import { getLocalizedPath } from '../../i18n/ui';
+
+const { lang } = Astro.props;
+const en = lang === 'en';
+const button = 'rounded-full border border-[#79264D]/30 bg-white px-6 py-2.5 font-sans text-sm font-medium text-[#79264D] transition hover:bg-[#79264D]/5';
+---
+
+<dialog id="cookie-dialog" class="m-auto w-[min(32rem,calc(100%-2rem))] rounded-[1.4rem] bg-white p-7 text-[#2b2326] shadow-xl backdrop:bg-black/50">
+  <h2 class="font-serif text-3xl font-light">{en ? 'Cookie settings' : 'Configurar cookies'}</h2>
+  <p class="mt-4 font-sans text-sm leading-relaxed text-[#4a3a40]">
+    {en
+      ? 'This website only asks for your permission to show the Google Calendar used for booking, which installs Google cookies.'
+      : 'Esta web solo te pide permiso para mostrar el calendario de reservas de Google, que instala cookies de Google.'}
+    <a href={getLocalizedPath('/cookies', lang)} class="text-[#79264D] underline underline-offset-4">{en ? 'Cookie Policy' : 'Política de Cookies'}</a>
+  </p>
+  <p class="mt-3 font-sans text-sm text-[#4a3a40]">
+    <strong>Google Calendar:</strong>
+    <span data-cookie-state="yes" hidden>{en ? 'accepted' : 'aceptado'}</span>
+    <span data-cookie-state="no" hidden>{en ? 'rejected' : 'rechazado'}</span>
+    <span data-cookie-state="none">{en ? 'not chosen yet' : 'sin elegir'}</span>
+  </p>
+  <form method="dialog" class="mt-6 flex flex-wrap items-center gap-3">
+    <button class={button} data-cookie-choice="yes">{en ? 'Accept' : 'Aceptar'}</button>
+    <button class={button} data-cookie-choice="no">{en ? 'Reject' : 'Rechazar'}</button>
+    <button class="ml-auto font-sans text-sm text-[#6b5f63] underline underline-offset-4">{en ? 'Close' : 'Cerrar'}</button>
+  </form>
+</dialog>
+
+<!-- Ventana que sale al llegar al apartado de reserva online, si todavía no se ha elegido -->
+<dialog id="cookie-popup" aria-labelledby="cookie-popup-title" class="m-auto w-[min(32rem,calc(100%-2rem))] rounded-[1.4rem] bg-white p-7 text-[#2b2326] shadow-xl backdrop:bg-black/60">
+  <form method="dialog" class="absolute right-4 top-3">
+    <button class="px-2 text-2xl leading-none text-[#6b5f63]" aria-label={en ? 'Close' : 'Cerrar'}>×</button>
+  </form>
+  <h2 id="cookie-popup-title" class="pr-8 font-serif text-3xl font-light">{en ? 'Cookie consent' : 'Consentimiento de cookies'}</h2>
+  <p class="mt-4 font-sans text-sm leading-relaxed text-[#4a3a40]">
+    {en
+      ? 'To see availability and book, this Google calendar uses cookies.'
+      : 'Para ver la disponibilidad y reservar, este calendario de Google usa cookies.'}
+    <a href={getLocalizedPath('/cookies', lang)} class="text-[#79264D] underline underline-offset-4">{en ? 'Cookie Policy' : 'Política de Cookies'}</a>
+  </p>
+  <div class="mt-6 flex justify-center gap-3">
+    <button type="button" class={button} data-cookie-choice="yes">{en ? 'Accept' : 'Aceptar'}</button>
+    <button type="button" class={button} data-cookie-choice="no">{en ? 'Reject' : 'Rechazar'}</button>
+  </div>
+</dialog>
+
+<script>
+  const KEY = 'cookie-calendar';
+  const YEAR = 365 * 24 * 60 * 60 * 1000;
+  let choice: string | null = null;
+  let atBooking = false;
+  let closed = false; // cerrada con la × sin elegir
+  const popup = document.querySelector<HTMLDialogElement>('#cookie-popup')!;
+  popup.addEventListener('close', () => {
+    closed = true;
+    show();
+  });
+
+  // La elección se guarda un año en este navegador
+  try {
+    const saved = JSON.parse(localStorage.getItem(KEY) ?? 'null');
+    if (saved && Date.now() - saved.at < YEAR) choice = saved.choice;
+  } catch {
+    /* sin almacenamiento: se pregunta cada vez */
+  }
+
+  function show() {
+    if (choice !== null) {
+      if (popup.open) popup.close();
+    } else if (atBooking && !closed && !popup.open) {
+      popup.showModal();
+    }
+    document.querySelectorAll<HTMLElement>('[data-cookie-state]').forEach((el) => {
+      el.hidden = el.dataset.cookieState !== (choice ?? 'none');
+    });
+    document.querySelectorAll<HTMLElement>('[data-calendar]').forEach((box) => {
+      const accepted = choice === 'yes';
+      box.querySelector<HTMLElement>('[data-calendar-ask]')!.hidden = accepted || (choice === null && !closed);
+      box.querySelector<HTMLElement>('[data-calendar-frame]')!.hidden = !accepted;
+      const frame = box.querySelector('iframe')!;
+      if (accepted && !frame.getAttribute('src')) {
+        frame.addEventListener('load', () => box.querySelector('[data-calendar-loading]')?.remove(), { once: true });
+        frame.src = frame.dataset.src!;
+      } else if (!accepted) {
+        frame.removeAttribute('src');
+      }
+    });
+  }
+
+  document.addEventListener('click', (e) => {
+    const target = e.target as Element;
+    const button = target.closest<HTMLElement>('[data-cookie-choice]');
+    if (button) {
+      choice = button.dataset.cookieChoice!;
+      try {
+        localStorage.setItem(KEY, JSON.stringify({ choice, at: Date.now() }));
+      } catch {
+        /* ignorar */
+      }
+      show();
+    } else if (target.closest('.cookie-settings')) {
+      e.preventDefault();
+      document.querySelector<HTMLDialogElement>('#cookie-dialog')?.showModal();
+    }
+  });
+
+  show();
+
+  // La ventana aparece cuando el apartado de reserva llega a la parte visible de la pantalla
+  const booking = document.getElementById('reserva');
+  if (booking) {
+    new IntersectionObserver(
+      ([entry]) => {
+        atBooking = entry.isIntersecting;
+        show();
+      },
+      { rootMargin: '0px 0px -40% 0px' }
+    ).observe(booking);
+  }
+</script>

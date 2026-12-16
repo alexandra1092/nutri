@@ -22,7 +22,7 @@ const t = useTranslations(lang);
 
       <div class="flex flex-col sm:flex-row gap-3">
         <a
-          href={getLocalizedPath('/pricing', lang)}
+          href={`${getLocalizedPath('/booking', lang)}#reserva`}
           class="inline-flex items-center justify-center gap-2 bg-white text-brand-accent px-7 py-3 font-sans text-sm font-medium rounded-full hover:bg-brand-cream transition-colors"
         >
           <span>{lang === 'es' ? 'Reserva tu valoración inicial' : 'Book your initial assessment'}</span>

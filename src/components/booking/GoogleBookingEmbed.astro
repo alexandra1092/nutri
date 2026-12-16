@@ -1,5 +1,6 @@
 ---
 import { getLocalizedPath, useTranslations } from '../../i18n/ui';
+import { whatsappUrl } from '../../config/contact';
 
 interface Props {
   scheduleUrl: string;
@@ -9,6 +10,9 @@ interface Props {
 
 const { scheduleUrl, lang, iframeTitle } = Astro.props;
 const t = useTranslations(lang);
+const en = lang === 'en';
+const choiceButton = 'min-w-32 rounded-full border border-[#79264D]/30 bg-white px-6 py-2.5 text-sm font-medium text-[#79264D] transition hover:bg-[#79264D]/5';
+const altLink = 'font-medium text-[#79264D] underline underline-offset-4';
 
 let src: string | null = null;
 if (scheduleUrl) {
@@ -21,16 +25,32 @@ if (scheduleUrl) {
 
 {
   src ? (
-    <div class="flex flex-col gap-3">
-      <div class="booking-frame relative overflow-hidden rounded-[1.6rem] border border-white/80 bg-white shadow-[0_30px_60px_-36px_rgba(74,29,51,0.55)]">
-        <!-- Google's page is transparent, so the placeholder is hidden once it loads -->
-        <p class="absolute inset-0 grid place-items-center text-sm text-brand-muted" aria-hidden="true">
+    <div class="flex flex-col gap-3" data-calendar>
+      <!-- El calendario de Google no se carga hasta que se aceptan sus cookies (ver CookieConsent) -->
+      <!-- Solo se ve si se han rechazado las cookies o se ha cerrado la ventana sin elegir -->
+      <div data-calendar-ask hidden class="flex flex-col items-center gap-5 rounded-[1.6rem] border border-[#79264D]/10 bg-white px-7 py-12 text-center shadow-sm">
+        <p class="max-w-md leading-relaxed text-[#3a3a3a]">
+          {en
+            ? 'The calendar is not shown because its cookies have not been accepted.'
+            : 'El calendario no se muestra porque no se han aceptado sus cookies.'}
+        </p>
+        <button type="button" data-cookie-choice="yes" class={choiceButton}>{en ? 'Accept and show calendar' : 'Aceptar y ver el calendario'}</button>
+        <p class="max-w-md border-t border-[#79264D]/10 pt-5 text-sm leading-relaxed text-[#4a3a40]">
+          {en ? 'You can also book another way: ' : 'También puedes reservar de otra forma: '}
+          <a href={src} target="_blank" rel="noopener noreferrer" class={altLink}>{en ? 'open the Google page separately' : 'abrir la página de Google aparte'}</a>,
+          <a href={whatsappUrl(lang)} target="_blank" rel="noopener noreferrer" class={altLink}>WhatsApp</a>
+          {en ? ' or ' : ' o '}
+          <a href="mailto:consulta@alexandranutri.com" class={altLink}>email</a>.
+        </p>
+      </div>
+      <div data-calendar-frame hidden class="relative overflow-hidden rounded-[1.6rem] border border-white/80 bg-white shadow-[0_30px_60px_-36px_rgba(74,29,51,0.55)]">
+        <!-- Google's page is transparent, so the placeholder is removed once it loads -->
+        <p data-calendar-loading class="absolute inset-0 grid place-items-center text-sm text-brand-muted" aria-hidden="true">
           {t('booking.loading')}
         </p>
         <iframe
-          src={src}
+          data-src={src}
           title={iframeTitle ?? t('booking.iframe.title')}
-          onload="this.previousElementSibling?.remove()"
           class="relative block h-[1300px] w-full border-0 sm:h-[980px]"
         />
       </div>
@@ -60,6 +80,6 @@ if (scheduleUrl) {
 }
 
 <style is:global>
-  /* Cuando el panel de cookies bloquea el calendario, sobra el «Cargando…» */
-  .booking-frame:has(.pdcc-placeholder) > p { display: none; }
+  /* La clase «flex» anula el atributo hidden: hay que forzarlo */
+  [data-calendar-ask][hidden] { display: none; }
 </style>

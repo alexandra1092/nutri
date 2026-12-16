@@ -12,6 +12,7 @@ import '@fontsource/cormorant/latin-400-italic.css';
 import Footer from '../components/layout/Footer.astro';
 import Header from '../components/layout/Header.astro';
 import FloatingContact from '../components/layout/FloatingContact.astro';
+import CookieConsent from '../components/layout/CookieConsent.astro';
 import { getLangFromUrl, getLocalizedPath, useTranslations } from '../i18n/ui';
 
 interface Props {
@@ -50,18 +51,6 @@ const personId = `${siteUrl}#alexandra`;
 const isHome = ['/', '/en', '/en/'].includes(Astro.url.pathname);
 const esAlternateURL = new URL(getLocalizedPath(Astro.url.pathname, 'es'), site);
 const enAlternateURL = new URL(getLocalizedPath(Astro.url.pathname, 'en'), site);
-
-// Configuración del panel de cookies, tal como la indica Protection Report
-const cookiePolicyURL = new URL(lang === 'es' ? '/cookies/' : '/en/cookies/', site).toString();
-const buttonStyle = { bgColor: '#EEEEEE', txtColor: '#333333' };
-const cookieConsent = `PDCookieConsent.config(${JSON.stringify({
-  brand: { dev: true, name: 'PROTECTION DATA', url: 'https://www.protectiondata.es' },
-  showRejectButton: true,
-  cookiePolicyLink: cookiePolicyURL,
-  hideModalIn: [cookiePolicyURL],
-  styles: { primaryButton: buttonStyle, secondaryButton: buttonStyle, rejectButton: buttonStyle },
-})});
-PDCookieConsent.blockList([{ "domain": "calendar.google.com", "name": "Google Calendar", "report": true }]);`;
 ---
 
 <!DOCTYPE html>
@@ -69,12 +58,6 @@ PDCookieConsent.blockList([{ "domain": "calendar.google.com", "name": "Google Ca
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
-    <!-- Panel de cookies «PD Cookie Consent» (Protection Report). Debe ir antes que cualquier otro script o link. -->
-    <link rel="stylesheet" href="https://pdcc.gdpr.es/pdcc.min.css" />
-    <script is:inline charset="utf-8" src="https://pdcc.gdpr.es/pdcc.min.js"></script>
-    <!-- El panel lee esta configuración como texto (JSON): no se puede comprimir -->
-    <Fragment set:html={`<!-- htmlmin:ignore --><script>${cookieConsent}</script><!-- htmlmin:ignore -->`} />
-    
     <!-- Favicon -->
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -129,7 +112,7 @@ PDCookieConsent.blockList([{ "domain": "calendar.google.com", "name": "Google Ca
     <!-- Sitemap -->
     <link rel="sitemap" href="/sitemap-index.xml" />
     
-    <!-- Sin transiciones entre páginas: cada página se carga entera para que el panel de cookies pueda bloquear antes de cargar. -->
+    <!-- Sin transiciones entre páginas: cada página se carga entera. -->
     <script is:inline>
       document.addEventListener('DOMContentLoaded', function () {
         document.dispatchEvent(new Event('astro:page-load'));
@@ -207,7 +190,7 @@ PDCookieConsent.blockList([{ "domain": "calendar.google.com", "name": "Google Ca
           : []),
         ...schema
       ]
-    }).replace(/instagram\./g, 'instagram\\u002e')}></script>
+    })}></script>
 
   </head>
   <body class="bg-brand-cream text-brand-black antialiased">
@@ -217,6 +200,7 @@ PDCookieConsent.blockList([{ "domain": "calendar.google.com", "name": "Google Ca
     </main>
     <Footer />
     <FloatingContact lang={lang} />
+    <CookieConsent lang={lang} />
     <style is:global>
       /* Film grain over the whole site: turns flat screens into paper */
       body::after {
@@ -309,19 +293,19 @@ PDCookieConsent.blockList([{ "domain": "calendar.google.com", "name": "Google Ca
       }
 
       /* "Arrive" effect: blocks fade in and rise a little (about 18px) as they enter the screen */
-      html.rv main > :is(section, article):not([data-process]) > div > * {
+      html.rv main > :is(section, article):not([data-process], [data-no-arrive]) > div > * {
         opacity: 0;
         translate: 0 18px;
         transition:
           opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
           translate 0.9s cubic-bezier(0.22, 1, 0.36, 1);
       }
-      html.rv main > :is(section, article):not([data-process]) > div > *.in {
+      html.rv main > :is(section, article):not([data-process], [data-no-arrive]) > div > *.in {
         opacity: 1;
         translate: 0 0;
       }
       @media (prefers-reduced-motion: reduce) {
-        html.rv main > :is(section, article):not([data-process]) > div > * {
+        html.rv main > :is(section, article):not([data-process], [data-no-arrive]) > div > * {
           opacity: 1;
           translate: none;
           transition: none;
@@ -434,7 +418,7 @@ PDCookieConsent.blockList([{ "domain": "calendar.google.com", "name": "Google Ca
       function setupArrive() {
         const root = document.documentElement;
         const targets = Array.from(
-          document.querySelectorAll<HTMLElement>('main > :is(section, article):not([data-process]) > div > *, main .sec-head')
+          document.querySelectorAll<HTMLElement>('main > :is(section, article):not([data-process], [data-no-arrive]) > div > *, main .sec-head')
         );
         window.__rvReady = true;
         if (!('IntersectionObserver' in window)) {
